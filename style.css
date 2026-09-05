@@ -1,0 +1,346 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+h1 {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 35px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #f8fafc;
+}
+
+
+/* ==========================
+   SECTIONS
+========================== */
+
+section,
+#controls,
+#search-controls,
+#stack-controls,
+#queue-controls,
+#linked-list-controls,
+#complexity {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+
+/* ==========================
+   BUTTONS
+========================== */
+
+button {
+    padding: 10px 16px;
+    margin: 5px;
+    border: none;
+    border-radius: 7px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==========================
+   INPUTS
+========================== */
+
+input {
+    padding: 10px;
+    border-radius: 7px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+    outline: none;
+    margin: 5px;
+}
+
+input:focus {
+    border-color: #3b82f6;
+}
+
+
+/* ==========================
+   ARRAY
+========================== */
+
+#array-container {
+    height: 400px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.bar {
+    width: 35px;
+    background: #3b82f6;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.2s ease;
+}
+
+
+/* ==========================
+   STATUS
+========================== */
+
+#status {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+
+/* ==========================
+   STACK
+========================== */
+
+#stack-container {
+    width: 250px;
+    min-height: 300px;
+    margin: auto;
+    border: 3px solid #475569;
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 10px;
+}
+
+.stack-item {
+    width: 180px;
+    padding: 15px;
+    margin: 5px;
+
+    background: #3b82f6;
+    color: white;
+
+    font-weight: bold;
+    text-align: center;
+
+    border-radius: 6px;
+}
+
+
+/* ==========================
+   QUEUE
+========================== */
+
+#queue-container {
+    min-height: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 20px;
+
+    overflow-x: auto;
+}
+
+.queue-item {
+    min-width: 70px;
+
+    padding: 15px 10px;
+
+    background: #8b5cf6;
+    color: white;
+
+    font-weight: bold;
+    text-align: center;
+
+    border-radius: 6px;
+}
+
+
+/* ==========================
+   LINKED LIST
+========================== */
+
+#linked-list-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100px;
+
+    overflow-x: auto;
+    padding: 20px;
+}
+
+.linked-node {
+    display: flex;
+    align-items: center;
+}
+
+.node-value {
+    padding: 15px 25px;
+
+    background: #14b8a6;
+    color: white;
+
+    font-weight: bold;
+
+    border-radius: 6px;
+}
+
+.arrow {
+    font-size: 24px;
+    margin: 0 8px;
+    color: #94a3b8;
+}
+
+
+/* ==========================
+   SPEED
+========================== */
+
+#speed-control {
+    width: 250px;
+    accent-color: #3b82f6;
+}
+
+#speed-display {
+    font-weight: bold;
+}
+
+
+/* ==========================
+   COMPLEXITY
+========================== */
+
+#complexity {
+    text-align: center;
+}
+
+#algorithm-name {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#time-complexity {
+    font-size: 18px;
+}
+
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    #array-container {
+        gap: 3px;
+        padding: 10px;
+    }
+
+    .bar {
+        width: 25px;
+    }
+
+    button {
+        margin: 4px 2px;
+    }
+}
+/* ==========================
+   ALGORITHM CARD
+========================== */
+
+.algorithm-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.algorithm-card h3 {
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+#algorithm-description {
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.complexity-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.complexity-box {
+    flex: 1;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+}
+
+.complexity-box span {
+    display: block;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.complexity-box strong {
+    font-size: 22px;
+}
+
+@media (max-width: 600px) {
+
+    .complexity-row {
+        flex-direction: column;
+    }
+}

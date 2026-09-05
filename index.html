@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>DSA Visualizer</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <h1>DSA Visualizer</h1>
+
+
+    <!-- ==========================
+         ARRAY CONTROLS
+    =========================== -->
+
+    <div id="controls">
+
+        <button id="generate-btn">
+            Generate Array
+        </button>
+
+        <button id="bubble-btn">
+            Bubble Sort
+        </button>
+
+        <button id="selection-btn">
+            Selection Sort
+        </button>
+
+        <button id="insertion-btn">
+            Insertion Sort
+        </button>
+
+        <button id="reset-btn">
+            Reset
+        </button>
+
+    </div>
+
+
+    <!-- ==========================
+         SEARCH
+    =========================== -->
+
+    <div id="search-controls">
+
+        <input
+            type="number"
+            id="search-input"
+            placeholder="Enter value"
+        >
+
+        <button id="linear-btn">
+            Linear Search
+        </button>
+
+        <button id="binary-btn">
+            Binary Search
+        </button>
+
+    </div>
+
+
+    <!-- ==========================
+         ARRAY VISUALIZATION
+    =========================== -->
+
+    <div id="array-container"></div>
+
+    <p id="status"></p>
+
+
+    <!-- ==========================
+         STACK
+    =========================== -->
+
+    <h2>Stack</h2>
+
+    <div id="stack-controls">
+
+        <input
+            type="number"
+            id="stack-input"
+            placeholder="Enter value"
+        >
+
+        <button id="push-btn">
+            Push
+        </button>
+
+        <button id="pop-btn">
+            Pop
+        </button>
+
+    </div>
+
+    <div id="stack-container"></div>
+
+
+    <!-- ==========================
+         QUEUE
+    =========================== -->
+
+    <h2>Queue</h2>
+
+    <div id="queue-controls">
+
+        <input
+            type="number"
+            id="queue-input"
+            placeholder="Enter value"
+        >
+
+        <button id="enqueue-btn">
+            Enqueue
+        </button>
+
+        <button id="dequeue-btn">
+            Dequeue
+        </button>
+
+    </div>
+
+    <div id="queue-container"></div>
+
+
+    <!-- ==========================
+         LINKED LIST
+    =========================== -->
+
+    <h2>Linked List</h2>
+
+    <div id="linked-list-controls">
+
+        <input
+            type="number"
+            id="linked-list-input"
+            placeholder="Enter value"
+        >
+
+        <button id="insert-head-btn">
+            Insert Head
+        </button>
+
+        <button id="insert-tail-btn">
+            Insert Tail
+        </button>
+
+        <button id="delete-head-btn">
+            Delete Head
+        </button>
+
+        <button id="delete-tail-btn">
+            Delete Tail
+        </button>
+
+    </div>
+
+    <div id="linked-list-container"></div>
+
+
+    <!-- ==========================
+         SPEED CONTROL
+    =========================== -->
+
+    <h2>Animation Speed</h2>
+
+    <input
+        type="range"
+        id="speed-control"
+        min="50"
+        max="1000"
+        value="250"
+    >
+
+    <p id="speed-display">
+        Speed: 250 ms
+    </p>
+
+
+    <!-- ==========================
+         ALGORITHM INFORMATION
+    =========================== -->
+
+    <div id="complexity">
+
+        <h2>Algorithm Information</h2>
+
+
+        <div class="algorithm-card">
+
+            <h3 id="algorithm-name">
+                Select an algorithm
+            </h3>
+
+
+            <p id="algorithm-description">
+                Choose an algorithm to visualize
+                its execution.
+            </p>
+
+
+            <div class="complexity-row">
+
+
+                <div class="complexity-box">
+
+                    <span>
+                        Time
+                    </span>
+
+                    <strong id="time-complexity">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="complexity-box">
+
+                    <span>
+                        Space
+                    </span>
+
+                    <strong id="space-complexity">
+                        -
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================
+         JAVASCRIPT
+    =========================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
