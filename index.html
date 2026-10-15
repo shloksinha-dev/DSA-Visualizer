@@ -1,256 +1,419 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-    <title>DSA Visualizer</title>
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive DSA Visualizer — explore sorting algorithms, searching, stacks, queues, and linked lists with step-by-step animations. A learning tool for students.">
+    <title>DSA Visualizer — Interactive Algorithm Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
 
-    <h1>DSA Visualizer</h1>
-
-
-    <!-- ==========================
-         ARRAY CONTROLS
-    =========================== -->
-
-    <div id="controls">
-
-        <button id="generate-btn">
-            Generate Array
-        </button>
-
-        <button id="bubble-btn">
-            Bubble Sort
-        </button>
-
-        <button id="selection-btn">
-            Selection Sort
-        </button>
-
-        <button id="insertion-btn">
-            Insertion Sort
-        </button>
-
-        <button id="reset-btn">
-            Reset
-        </button>
-
-    </div>
-
-
-    <!-- ==========================
-         SEARCH
-    =========================== -->
-
-    <div id="search-controls">
-
-        <input
-            type="number"
-            id="search-input"
-            placeholder="Enter value"
-        >
-
-        <button id="linear-btn">
-            Linear Search
-        </button>
-
-        <button id="binary-btn">
-            Binary Search
-        </button>
-
-    </div>
-
-
-    <!-- ==========================
-         ARRAY VISUALIZATION
-    =========================== -->
-
-    <div id="array-container"></div>
-
-    <p id="status"></p>
-
-
-    <!-- ==========================
-         STACK
-    =========================== -->
-
-    <h2>Stack</h2>
-
-    <div id="stack-controls">
-
-        <input
-            type="number"
-            id="stack-input"
-            placeholder="Enter value"
-        >
-
-        <button id="push-btn">
-            Push
-        </button>
-
-        <button id="pop-btn">
-            Pop
-        </button>
-
-    </div>
-
-    <div id="stack-container"></div>
-
-
-    <!-- ==========================
-         QUEUE
-    =========================== -->
-
-    <h2>Queue</h2>
-
-    <div id="queue-controls">
-
-        <input
-            type="number"
-            id="queue-input"
-            placeholder="Enter value"
-        >
-
-        <button id="enqueue-btn">
-            Enqueue
-        </button>
-
-        <button id="dequeue-btn">
-            Dequeue
-        </button>
-
-    </div>
-
-    <div id="queue-container"></div>
-
-
-    <!-- ==========================
-         LINKED LIST
-    =========================== -->
-
-    <h2>Linked List</h2>
-
-    <div id="linked-list-controls">
-
-        <input
-            type="number"
-            id="linked-list-input"
-            placeholder="Enter value"
-        >
-
-        <button id="insert-head-btn">
-            Insert Head
-        </button>
-
-        <button id="insert-tail-btn">
-            Insert Tail
-        </button>
-
-        <button id="delete-head-btn">
-            Delete Head
-        </button>
-
-        <button id="delete-tail-btn">
-            Delete Tail
-        </button>
-
-    </div>
-
-    <div id="linked-list-container"></div>
-
-
-    <!-- ==========================
-         SPEED CONTROL
-    =========================== -->
-
-    <h2>Animation Speed</h2>
-
-    <input
-        type="range"
-        id="speed-control"
-        min="50"
-        max="1000"
-        value="250"
-    >
-
-    <p id="speed-display">
-        Speed: 250 ms
-    </p>
-
-
-    <!-- ==========================
-         ALGORITHM INFORMATION
-    =========================== -->
-
-    <div id="complexity">
-
-        <h2>Algorithm Information</h2>
-
-
-        <div class="algorithm-card">
-
-            <h3 id="algorithm-name">
-                Select an algorithm
-            </h3>
-
-
-            <p id="algorithm-description">
-                Choose an algorithm to visualize
-                its execution.
-            </p>
-
-
-            <div class="complexity-row">
-
-
-                <div class="complexity-box">
-
-                    <span>
-                        Time
-                    </span>
-
-                    <strong id="time-complexity">
-                        -
-                    </strong>
-
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="14" width="4" height="8" rx="1" fill="currentColor" opacity="0.5"/>
+                        <rect x="8" y="9" width="4" height="13" rx="1" fill="currentColor" opacity="0.75"/>
+                        <rect x="14" y="5" width="4" height="17" rx="1" fill="currentColor"/>
+                        <rect x="20" y="2" width="2" height="20" rx="1" fill="#6366f1"/>
+                    </svg>
                 </div>
-
-
-                <div class="complexity-box">
-
-                    <span>
-                        Space
-                    </span>
-
-                    <strong id="space-complexity">
-                        -
-                    </strong>
-
-                </div>
-
-
+                <span>DSA<span class="logo-accent">Viz</span></span>
             </div>
-
+            <p class="header-subtitle">Interactive Algorithm Explorer</p>
         </div>
+    </header>
 
-    </div>
+    <nav class="tab-nav" role="navigation" aria-label="Section navigation">
+        <button class="tab-btn active" id="tab-sorting" data-tab="sorting" aria-selected="true" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="10" y2="18"/></svg>
+            Sorting
+        </button>
+        <button class="tab-btn" id="tab-searching" data-tab="searching" aria-selected="false" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Searching
+        </button>
+        <button class="tab-btn" id="tab-stack" data-tab="stack" aria-selected="false" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="5" rx="1"/><rect x="2" y="9" width="20" height="5" rx="1"/><rect x="2" y="16" width="20" height="5" rx="1"/></svg>
+            Stack
+        </button>
+        <button class="tab-btn" id="tab-queue" data-tab="queue" aria-selected="false" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Queue
+        </button>
+        <button class="tab-btn" id="tab-linkedlist" data-tab="linkedlist" aria-selected="false" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Linked List
+        </button>
+    </nav>
 
+    <main class="main-content">
 
-    <!-- ==========================
-         JAVASCRIPT
-    =========================== -->
+        <!-- ==================== SORTING TAB ==================== -->
+        <section class="tab-panel active" id="panel-sorting" role="tabpanel" aria-labelledby="tab-sorting">
+            <div class="panel-grid">
+                <div class="panel-primary">
+                    <div class="card">
+                        <div class="card-header">
+                            <h1>Sorting Algorithms</h1>
+                            <p class="card-desc">Visualize how Bubble, Selection, and Insertion Sort rearrange elements step by step.</p>
+                        </div>
+
+                        <!-- Algorithm selection row -->
+                        <div class="controls-row" role="group" aria-label="Algorithm selection">
+                            <button class="btn btn-primary" id="bubble-btn" aria-label="Start Bubble Sort">Bubble Sort</button>
+                            <button class="btn btn-primary" id="selection-btn" aria-label="Start Selection Sort">Selection Sort</button>
+                            <button class="btn btn-primary" id="insertion-btn" aria-label="Start Insertion Sort">Insertion Sort</button>
+                        </div>
+
+                        <!-- Playback controls row -->
+                        <div class="controls-row controls-row--playback" role="group" aria-label="Playback controls">
+                            <button class="btn btn-secondary" id="generate-btn" aria-label="Generate new random array">&#x21BA; New Array</button>
+                            <button class="btn btn-warning" id="pause-btn" disabled aria-label="Pause or resume sorting">&#x23F8; Pause</button>
+                            <button class="btn btn-danger" id="reset-btn" aria-label="Reset sorting visualization">&#x23F9; Reset</button>
+                        </div>
+
+                        <!-- Visualization area -->
+                        <div id="array-container" role="img" aria-label="Array visualization bars" aria-live="off"></div>
+
+                        <!-- Stats bar -->
+                        <div class="stats-row" aria-live="polite" aria-label="Sort statistics">
+                            <div class="stat-pill" id="stat-comparisons" aria-label="Number of comparisons">
+                                <span class="stat-label">Comparisons</span>
+                                <span class="stat-value" id="comparisons-count">—</span>
+                            </div>
+                            <div class="stat-pill" id="stat-swaps" aria-label="Number of swaps">
+                                <span class="stat-label">Swaps / Moves</span>
+                                <span class="stat-value" id="swaps-count">—</span>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-label">Array Size</span>
+                                <span class="stat-value" id="size-display">16</span>
+                            </div>
+                        </div>
+
+                        <!-- Status message -->
+                        <p id="sort-status" class="status-text" aria-live="polite" aria-atomic="true"></p>
+                    </div>
+
+                    <!-- Speed + Size controls -->
+                    <div class="card controls-card">
+                        <div class="slider-group">
+                            <label class="slider-label" for="speed-control">&#x23F1; Animation Speed</label>
+                            <div class="slider-row">
+                                <span class="slider-hint">Fast</span>
+                                <input type="range" id="speed-control" min="30" max="1000" value="250" aria-label="Animation speed in milliseconds">
+                                <span class="slider-hint">Slow</span>
+                                <span id="speed-display" class="speed-badge">250 ms</span>
+                            </div>
+                        </div>
+                        <div class="slider-group">
+                            <label class="slider-label" for="size-control">&#x2316; Array Size</label>
+                            <div class="slider-row">
+                                <span class="slider-hint">8</span>
+                                <input type="range" id="size-control" min="8" max="50" value="16" aria-label="Number of elements in array">
+                                <span class="slider-hint">50</span>
+                                <span id="size-badge" class="speed-badge">16</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="panel-sidebar">
+                    <div class="card info-card">
+                        <h2 class="sidebar-heading">Algorithm Info</h2>
+                        <div class="algorithm-card">
+                            <h3 id="algorithm-name">Select an Algorithm</h3>
+                            <p id="algorithm-description">Choose a sorting algorithm above to see details and watch it run.</p>
+                            <div class="complexity-table" id="complexity-table" aria-label="Time and space complexity">
+                                <div class="complexity-row">
+                                    <div class="complexity-box">
+                                        <span>Best</span>
+                                        <strong id="time-best">—</strong>
+                                    </div>
+                                    <div class="complexity-box">
+                                        <span>Avg</span>
+                                        <strong id="time-avg">—</strong>
+                                    </div>
+                                    <div class="complexity-box">
+                                        <span>Worst</span>
+                                        <strong id="time-worst">—</strong>
+                                    </div>
+                                    <div class="complexity-box complexity-box--space">
+                                        <span>Space</span>
+                                        <strong id="space-complexity">—</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pseudocode-block" id="sort-pseudocode" aria-label="Algorithm pseudocode"></div>
+                        </div>
+                    </div>
+                    <div class="card legend-card">
+                        <h2 class="sidebar-heading">Legend</h2>
+                        <div class="legend-list">
+                            <div class="legend-item"><div class="legend-dot bar-default" aria-hidden="true"></div><span>Unsorted</span></div>
+                            <div class="legend-item"><div class="legend-dot bar-compare" aria-hidden="true"></div><span>Comparing</span></div>
+                            <div class="legend-item"><div class="legend-dot bar-key" aria-hidden="true"></div><span>Key element</span></div>
+                            <div class="legend-item"><div class="legend-dot bar-sorted" aria-hidden="true"></div><span>Sorted</span></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== SEARCHING TAB ==================== -->
+        <section class="tab-panel" id="panel-searching" role="tabpanel" aria-labelledby="tab-searching">
+            <div class="panel-grid">
+                <div class="panel-primary">
+                    <div class="card">
+                        <div class="card-header">
+                            <h1>Search Algorithms</h1>
+                            <p class="card-desc">Find a value in the array using Linear or Binary Search.</p>
+                        </div>
+                        <div class="controls-row" role="group" aria-label="Search controls">
+                            <input type="number" id="search-input" placeholder="Target value…" aria-label="Search target value" min="1" max="350">
+                            <button class="btn btn-primary" id="linear-btn" aria-label="Start Linear Search">Linear Search</button>
+                            <button class="btn btn-accent" id="binary-btn" aria-label="Start Binary Search">Binary Search</button>
+                            <button class="btn btn-secondary" id="search-generate-btn" aria-label="Generate new array for search">&#x21BA; New Array</button>
+                        </div>
+                        <div id="search-array-container" role="img" aria-label="Search array visualization" aria-live="off"></div>
+                        <p id="search-status" class="status-text" aria-live="polite" aria-atomic="true"></p>
+                    </div>
+                    <div class="card controls-card">
+                        <div class="slider-group">
+                            <label class="slider-label" for="speed-control-search">&#x23F1; Animation Speed</label>
+                            <div class="slider-row">
+                                <span class="slider-hint">Fast</span>
+                                <input type="range" id="speed-control-search" min="30" max="1000" value="250" aria-label="Search animation speed">
+                                <span class="slider-hint">Slow</span>
+                                <span id="speed-display-search" class="speed-badge">250 ms</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="panel-sidebar">
+                    <div class="card info-card">
+                        <h2 class="sidebar-heading">Algorithm Info</h2>
+                        <div class="algorithm-card">
+                            <h3 id="search-algorithm-name">Select an Algorithm</h3>
+                            <p id="search-algorithm-description">Enter a value and choose a search algorithm.</p>
+                            <div class="complexity-table">
+                                <div class="complexity-row">
+                                    <div class="complexity-box">
+                                        <span>Best</span>
+                                        <strong id="search-time-best">—</strong>
+                                    </div>
+                                    <div class="complexity-box">
+                                        <span>Avg</span>
+                                        <strong id="search-time-avg">—</strong>
+                                    </div>
+                                    <div class="complexity-box">
+                                        <span>Worst</span>
+                                        <strong id="search-time-worst">—</strong>
+                                    </div>
+                                    <div class="complexity-box complexity-box--space">
+                                        <span>Space</span>
+                                        <strong id="search-space-complexity">—</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card legend-card">
+                        <h2 class="sidebar-heading">Legend</h2>
+                        <div class="legend-list">
+                            <div class="legend-item"><div class="legend-dot bar-default" aria-hidden="true"></div><span>Unsearched</span></div>
+                            <div class="legend-item"><div class="legend-dot bar-compare" aria-hidden="true"></div><span>Checking</span></div>
+                            <div class="legend-item"><div class="legend-dot bar-found" aria-hidden="true"></div><span>Found</span></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== STACK TAB ==================== -->
+        <section class="tab-panel" id="panel-stack" role="tabpanel" aria-labelledby="tab-stack">
+            <div class="panel-grid">
+                <div class="panel-primary">
+                    <div class="card">
+                        <div class="card-header">
+                            <h1>Stack &mdash; LIFO</h1>
+                            <p class="card-desc">Last In, First Out. Push adds to the top; Pop removes from the top.</p>
+                        </div>
+                        <div class="controls-row" role="group" aria-label="Stack controls">
+                            <input type="number" id="stack-input" placeholder="Enter value…" aria-label="Stack value to push" min="-9999" max="9999">
+                            <button class="btn btn-primary" id="push-btn" aria-label="Push value onto stack">&#x2191; Push</button>
+                            <button class="btn btn-danger" id="pop-btn" aria-label="Pop top value from stack">&#x2193; Pop</button>
+                            <button class="btn btn-secondary" id="stack-clear-btn" aria-label="Clear stack">&#x2715; Clear</button>
+                        </div>
+                        <p id="stack-status" class="ds-status" aria-live="polite" aria-atomic="true"></p>
+                        <div class="stack-wrapper">
+                            <div class="stack-top-label" aria-hidden="true">&#9650; TOP</div>
+                            <div id="stack-container" role="list" aria-label="Stack contents"></div>
+                            <div class="stack-base-label" aria-hidden="true">BASE &#9660;</div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="panel-sidebar">
+                    <div class="card info-card">
+                        <h2 class="sidebar-heading">About Stack</h2>
+                        <div class="algorithm-card">
+                            <h3>Stack (LIFO)</h3>
+                            <p>A stack follows <strong>Last In, First Out</strong>. Think of a pile of plates — you always add and remove from the top. The last plate placed is the first one picked up.</p>
+                            <div class="complexity-table">
+                                <div class="complexity-row">
+                                    <div class="complexity-box"><span>Push</span><strong>O(1)</strong></div>
+                                    <div class="complexity-box"><span>Pop</span><strong>O(1)</strong></div>
+                                    <div class="complexity-box"><span>Peek</span><strong>O(1)</strong></div>
+                                    <div class="complexity-box"><span>Search</span><strong>O(n)</strong></div>
+                                </div>
+                            </div>
+                            <div class="pseudocode-block">
+<strong>Push(value):</strong>
+  stack[top] ← value
+  top ← top + 1
+
+<strong>Pop():</strong>
+  top ← top - 1
+  return stack[top]
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card info-card">
+                        <h2 class="sidebar-heading">Real-world Uses</h2>
+                        <ul class="use-list">
+                            <li>Browser back/forward history</li>
+                            <li>Undo / Redo in text editors</li>
+                            <li>Function call stack in programs</li>
+                            <li>Balanced parentheses checking</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== QUEUE TAB ==================== -->
+        <section class="tab-panel" id="panel-queue" role="tabpanel" aria-labelledby="tab-queue">
+            <div class="panel-grid">
+                <div class="panel-primary">
+                    <div class="card">
+                        <div class="card-header">
+                            <h1>Queue &mdash; FIFO</h1>
+                            <p class="card-desc">First In, First Out. Enqueue adds to the rear; Dequeue removes from the front.</p>
+                        </div>
+                        <div class="controls-row" role="group" aria-label="Queue controls">
+                            <input type="number" id="queue-input" placeholder="Enter value…" aria-label="Queue value to enqueue" min="-9999" max="9999">
+                            <button class="btn btn-accent" id="enqueue-btn" aria-label="Enqueue value to rear of queue">&#x2192; Enqueue</button>
+                            <button class="btn btn-danger" id="dequeue-btn" aria-label="Dequeue value from front of queue">&#x2190; Dequeue</button>
+                            <button class="btn btn-secondary" id="queue-clear-btn" aria-label="Clear queue">&#x2715; Clear</button>
+                        </div>
+                        <p id="queue-status" class="ds-status" aria-live="polite" aria-atomic="true"></p>
+                        <div class="queue-wrapper">
+                            <div class="queue-label-row" aria-hidden="true">
+                                <span class="queue-end-label">&#x25C4; FRONT (dequeue)</span>
+                                <span class="queue-end-label">REAR (enqueue) &#x25BA;</span>
+                            </div>
+                            <div id="queue-container" role="list" aria-label="Queue contents"></div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="panel-sidebar">
+                    <div class="card info-card">
+                        <h2 class="sidebar-heading">About Queue</h2>
+                        <div class="algorithm-card">
+                            <h3>Queue (FIFO)</h3>
+                            <p>A queue follows <strong>First In, First Out</strong>. Think of a checkout line — the first person to join is the first to be served. New people join at the back.</p>
+                            <div class="complexity-table">
+                                <div class="complexity-row">
+                                    <div class="complexity-box"><span>Enqueue</span><strong>O(1)</strong></div>
+                                    <div class="complexity-box"><span>Dequeue</span><strong>O(n)</strong></div>
+                                    <div class="complexity-box"><span>Peek</span><strong>O(1)</strong></div>
+                                    <div class="complexity-box"><span>Search</span><strong>O(n)</strong></div>
+                                </div>
+                            </div>
+                            <div class="pseudocode-block">
+<strong>Enqueue(value):</strong>
+  queue[rear] ← value
+  rear ← rear + 1
+
+<strong>Dequeue():</strong>
+  value ← queue.shift()
+  return value
+                            </div>
+                            <p class="complexity-note">This array-backed implementation shifts the remaining items during dequeue, so it takes O(n) time.</p>
+                        </div>
+                    </div>
+                    <div class="card info-card">
+                        <h2 class="sidebar-heading">Real-world Uses</h2>
+                        <ul class="use-list">
+                            <li>Print queue / task scheduling</li>
+                            <li>BFS (Breadth-First Search)</li>
+                            <li>Network packet buffering</li>
+                            <li>CPU process scheduling</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== LINKED LIST TAB ==================== -->
+        <section class="tab-panel" id="panel-linkedlist" role="tabpanel" aria-labelledby="tab-linkedlist">
+            <div class="panel-grid">
+                <div class="panel-primary">
+                    <div class="card">
+                        <div class="card-header">
+                            <h1>Singly Linked List</h1>
+                            <p class="card-desc">A chain of nodes — each holds a value and a pointer to the next node.</p>
+                        </div>
+                        <div class="controls-row" role="group" aria-label="Linked list controls">
+                            <input type="number" id="linked-list-input" placeholder="Enter value…" aria-label="Linked list value input" min="-9999" max="9999">
+                            <button class="btn btn-primary" id="insert-head-btn" aria-label="Insert node at head">&#x2190; Insert Head</button>
+                            <button class="btn btn-primary" id="insert-tail-btn" aria-label="Insert node at tail">Insert Tail &#x2192;</button>
+                            <button class="btn btn-danger" id="delete-head-btn" aria-label="Delete head node">Delete Head</button>
+                            <button class="btn btn-danger" id="delete-tail-btn" aria-label="Delete tail node">Delete Tail</button>
+                            <button class="btn btn-secondary" id="ll-clear-btn" aria-label="Clear linked list">&#x2715; Clear</button>
+                        </div>
+                        <p id="ll-status" class="ds-status" aria-live="polite" aria-atomic="true"></p>
+                        <div id="linked-list-container" role="list" aria-label="Linked list nodes"></div>
+                    </div>
+                </div>
+                <aside class="panel-sidebar">
+                    <div class="card info-card">
+                        <h2 class="sidebar-heading">About Linked List</h2>
+                        <div class="algorithm-card">
+                            <h3>Singly Linked List</h3>
+                            <p>Nodes store data and a pointer (reference) to the next node. Unlike arrays, nodes are <strong>not stored in contiguous memory</strong> — they can be anywhere, connected by pointers.</p>
+                            <div class="complexity-table">
+                                <div class="complexity-row">
+                                    <div class="complexity-box"><span>Insert Head</span><strong>O(1)</strong></div>
+                                    <div class="complexity-box"><span>Insert Tail</span><strong>O(n)</strong></div>
+                                    <div class="complexity-box"><span>Delete Head</span><strong>O(1)</strong></div>
+                                    <div class="complexity-box"><span>Delete Tail</span><strong>O(n)</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card info-card">
+                        <h2 class="sidebar-heading">Key Properties</h2>
+                        <ul class="use-list">
+                            <li>Dynamic size — grows/shrinks freely</li>
+                            <li>No random access (no index lookup)</li>
+                            <li>Efficient head insert / delete</li>
+                            <li>Each node: <code>{ value, next }</code></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+    </main>
 
     <script src="script.js"></script>
-
 </body>
-
 </html>
